@@ -4,7 +4,14 @@ Skovos is a terminal client for governed AI coding. Choose an installation metho
 
 ## Live Watcher
 
-With CLI 2.8.1 installed, run `skovos watch` to follow the latest local Claude Code session or select an explicit file.
+With Node.js 18 or newer, install or update [Skovos from npm](https://www.npmjs.com/package/skovos) and follow your most recent local Claude Code session.
+
+```sh
+npm install -g skovos
+skovos watch
+```
+
+To choose a specific Claude Code or Codex session, pass the transcript path.
 
 ```sh
 skovos watch /path/to/claude-session.jsonl
@@ -40,7 +47,7 @@ curl -fLO "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos
 sudo apt install "./skovos_2.8.1_${arch}.deb"
 ```
 
-**npm with Node.js 18 or newer**
+**Install the exact 2.8.1 package from GitHub with npm**
 
 ```sh
 npm install -g https://github.com/haverAI/skovos-watcher-releases/releases/download/v0.1.0-preview.2/skovos-2.8.1.tgz
