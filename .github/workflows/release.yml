@@ -34,18 +34,18 @@ jobs:
           gh run download "$CONTAINERS" --dir artifacts
           mkdir dist
           for target in macos-x64 macos-arm64 linux-x64 linux-arm64 docker-amd64 docker-arm64; do
-            mv "artifacts/$target/skovos-2.8.0-$target.tar.gz" dist/
+            mv "artifacts/$target/skovos-2.8.1-$target.tar.gz" dist/
           done
           for target in windows-x64 windows-arm64; do
-            mv "artifacts/$target/skovos-2.8.0-$target.zip" dist/
+            mv "artifacts/$target/skovos-2.8.1-$target.zip" dist/
           done
-          for arch in amd64 arm64; do bash packaging/debian.sh 2.8.0 "$arch"; done
-          sudo dpkg -i dist/skovos_2.8.0_amd64.deb
-          test "$(skovos --version)" = '2.8.0 (Skovos)'
+          for arch in amd64 arm64; do bash packaging/debian.sh 2.8.1 "$arch"; done
+          sudo dpkg -i dist/skovos_2.8.1_amd64.deb
+          test "$(skovos --version)" = '2.8.1 (Skovos)'
           (cd dist && sha256sum *.tar.gz *.zip *.deb > SHA256SUMS)
       - name: Publish all files together
         run: |
           set -eu
-          gh release create v2.8.0 --target "$GITHUB_SHA" --draft --title 'Skovos CLI 2.8.0' --notes-file packaging/release-notes.md
-          gh release upload v2.8.0 dist/*
-          gh release edit v2.8.0 --draft=false --latest
+          gh release create v2.8.1 --target "$GITHUB_SHA" --draft --title 'Skovos CLI 2.8.1' --notes-file packaging/release-notes.md
+          gh release upload v2.8.1 dist/*
+          gh release edit v2.8.1 --draft=false --latest

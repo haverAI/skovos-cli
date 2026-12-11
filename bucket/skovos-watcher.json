@@ -1,0 +1,17 @@
+{
+    "version": "0.1.0-preview.2",
+    "homepage": "https://github.com/haverAI/skovos-watcher-releases",
+    "description": "Watch live Claude Code and Codex sessions in your terminal",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/haverAI/skovos-watcher-releases/releases/download/v0.1.0-preview.2/skovos-watcher-windows-x64.zip",
+            "hash": "73f864b292dd7594e7f669b40855699da45dc22106ecf1c0bbcb2973546ead8d"
+        },
+        "arm64": {
+            "url": "https://github.com/haverAI/skovos-watcher-releases/releases/download/v0.1.0-preview.2/skovos-watcher-windows-arm64.zip",
+            "hash": "d3eed43ea68fa7807b6afc64cbb85165c50c9fedd8fc47393e163104e955365e"
+        }
+    },
+    "bin": "skovos-watcher.exe"
+}

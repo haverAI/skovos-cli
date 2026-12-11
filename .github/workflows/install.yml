@@ -13,7 +13,9 @@ jobs:
           brew test haverAI/skovos/skovos
           brew install haverAI/skovos/skovos-watcher
           brew test haverAI/skovos/skovos-watcher
-          test "$(skovos --version)" = '2.8.0 (Skovos)'
+          echo '{"type":"user","message":{"role":"user","content":"test"}}' > check123.jsonl
+          skovos watch "$PWD/check123.jsonl" --no-agent --no-desktop --dump 120 30 | grep -F 'session check123'
+          test "$(skovos --version)" = '2.8.1 (Skovos)'
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
           HOMEBREW_NO_ANALYTICS: '1'
@@ -31,7 +33,14 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           scoop install skovos/skovos
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if ((skovos --version) -ne '2.8.0 (Skovos)') { throw 'Unexpected CLI version' }
+          '{"type":"user","message":{"role":"user","content":"test"}}' | Set-Content -Encoding utf8 check123.jsonl
+          $frame = skovos watch "$PWD\check123.jsonl" --no-agent --no-desktop --dump 120 30
+          if (-not ($frame -match 'session check123')) { throw 'Live session missing' }
+          scoop install skovos/skovos-watcher
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $standalone = skovos-watcher "$PWD\check123.jsonl" --no-agent --no-desktop --dump 120 30
+          if (-not ($standalone -match 'session check123')) { throw 'Standalone watcher failed' }
+          if ((skovos --version) -ne '2.8.1 (Skovos)') { throw 'Unexpected CLI version' }
   debian:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 8
@@ -44,8 +53,10 @@ jobs:
       - env:
           ARCH: ${{ matrix.arch }}
         run: |
-          base=https://github.com/haverAI/skovos-cli/releases/download/v2.8.0
-          curl -fsSLO "$base/skovos_2.8.0_${ARCH}.deb"
-          curl -fsSL "$base/SHA256SUMS" | grep " skovos_2.8.0_${ARCH}.deb$" | sha256sum -c -
-          sudo apt-get install -y "./skovos_2.8.0_${ARCH}.deb"
-          test "$(skovos --version)" = '2.8.0 (Skovos)'
+          base=https://github.com/haverAI/skovos-cli/releases/download/v2.8.1
+          curl -fsSLO "$base/skovos_2.8.1_${ARCH}.deb"
+          curl -fsSL "$base/SHA256SUMS" | grep " skovos_2.8.1_${ARCH}.deb$" | sha256sum -c -
+          sudo apt-get install -y "./skovos_2.8.1_${ARCH}.deb"
+          echo '{"type":"user","message":{"role":"user","content":"test"}}' > check123.jsonl
+          skovos watch "$PWD/check123.jsonl" --no-agent --no-desktop --dump 120 30 | grep -F 'session check123'
+          test "$(skovos --version)" = '2.8.1 (Skovos)'

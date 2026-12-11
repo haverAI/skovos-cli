@@ -18,4 +18,4 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/devcontainer-tools" --no-audit --no-fund @devcontainers/cli@0.92.0
           cli="$RUNNER_TEMP/devcontainer-tools/node_modules/.bin/devcontainer"
           "$cli" up --workspace-folder "$PWD"
-          "$cli" exec --workspace-folder "$PWD" /bin/sh -ec 'test "$(id -u)" -ne 0; test "$(skovos --version)" = "2.8.0 (Skovos)"; git --version'
+          "$cli" exec --workspace-folder "$PWD" /bin/sh -ec 'test "$(id -u)" -ne 0; test "$(skovos --version)" = "2.8.1 (Skovos)"; skovos watch --help | grep -F "Follow the most recent"; git --version'

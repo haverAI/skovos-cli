@@ -21,7 +21,7 @@ def main():
         raise SystemExit(f"Expected {sys.argv[1]} and {NODE_VERSION}, got {target} and {version}")
     windows = platform == "win32"
     launcher = "skovos.cmd" if windows else "skovos"
-    cli_version = json.loads((HERE / "package.json").read_text())["dependencies"]["skovos"]
+    cli_version = json.loads((HERE / "package-lock.json").read_text())["packages"]["node_modules/skovos"]["version"]
     name = f"skovos-{cli_version}-{target}"
     OUT.mkdir(exist_ok=True)
     with TemporaryDirectory() as temp:
@@ -38,6 +38,10 @@ def main():
         if not windows:
             # System-wide installs are read-only to the user who launches the CLI.
             (root / ripgrep).chmod(0o755)
+        binaries = root / "node_modules/skovos/vendor/watcher"
+        for directory in binaries.iterdir():
+            if directory.name != f"{arch}-{platform}":
+                shutil.rmtree(directory)
         runtime = root / "runtime"
         runtime.mkdir()
         shutil.copy2(executable, runtime / ("node.exe" if windows else "node"))
@@ -61,10 +65,14 @@ def main():
         shutil.unpack_archive(archive, extracted)
         cmd = str(extracted / name / launcher)
         def invoke(*args):
-            return subprocess.check_output([cmd, *args], text=True, stderr=subprocess.STDOUT).strip()
+            return subprocess.check_output([cmd, *args], encoding="utf-8", stderr=subprocess.STDOUT, timeout=25).strip()
         subprocess.run([str(extracted / name / ripgrep), "--version"], check=True)
         assert invoke("--version") == f"{cli_version} (Skovos)"
-        assert "interactive terminal" in invoke("watch")
+        assert "interactive terminal" in invoke("watch", "--demo")
+        transcript = Path(temp) / "check123.jsonl"
+        transcript.write_text(json.dumps({"type": "user", "message": {"role": "user", "content": "test"}}) + "\n")
+        frame = invoke("watch", str(transcript), "--no-agent", "--no-desktop", "--dump", "120", "30")
+        assert "session check123" in frame, frame
         print(f"Verified extracted archive for {target}")
 
 

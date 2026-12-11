@@ -10,7 +10,7 @@ parser.add_argument("tap", type=Path)
 args = parser.parse_args()
 
 root = Path(__file__).resolve().parent.parent
-version = json.loads((root / "packaging/package.json").read_text())["dependencies"]["skovos"]
+version = json.loads((root / "packaging/package-lock.json").read_text())["packages"]["node_modules/skovos"]["version"]
 base = f"https://github.com/haverAI/skovos-cli/releases/download/v{version}"
 digests = {}
 for line in args.checksums.read_text().splitlines():
@@ -46,6 +46,7 @@ formula = f'''class Skovos < Formula
   end
 
   test do
+    assert_match "Follow the most recent", shell_output("#{{bin}}/skovos watch --help")
     assert_equal "#{{version}} (Skovos)", shell_output("#{{bin}}/skovos --version").strip
   end
 end
