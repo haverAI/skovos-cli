@@ -31,6 +31,10 @@ sudo apt install "./skovos_2.8.0_${arch}.deb"
 npm install -g skovos
 ```
 
+## Browser terminal
+
+[Open Skovos in GitHub Codespaces](https://codespaces.new/haverAI/skovos-cli). Sign in to GitHub, create the codespace, open its terminal, and run `skovos --version`. The CLI runs in the hosted Linux workspace. GitHub applies the account's Codespaces quota and billing settings.
+
 ## Direct downloads
 
 The archives include the runtime. Extract the whole archive, open a terminal in its directory and run `./skovos` on macOS or Linux, or `.\skovos.cmd` on Windows.
