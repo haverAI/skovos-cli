@@ -1,0 +1,5 @@
+*
+!packaging/
+packaging/*
+!packaging/package.json
+!packaging/package-lock.json
