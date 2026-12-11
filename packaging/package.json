@@ -1,0 +1,7 @@
+{
+  "name": "skovos-distribution",
+  "private": true,
+  "dependencies": {
+    "skovos": "2.8.0"
+  }
+}
