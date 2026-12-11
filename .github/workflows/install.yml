@@ -1,0 +1,49 @@
+name: Check public installs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  brew:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - run: |
+          brew install haverAI/skovos/skovos
+          brew test haverAI/skovos/skovos
+          test "$(skovos --version)" = '2.8.0 (Skovos)'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_ANALYTICS: '1'
+  scoop:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest https://get.scoop.sh -OutFile "$env:RUNNER_TEMP/install-scoop.ps1"
+          & "$env:RUNNER_TEMP/install-scoop.ps1" -RunAsAdmin
+          $env:PATH = "$HOME\scoop\shims;$env:PATH"
+          scoop bucket add skovos https://github.com/haverAI/skovos-cli
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          scoop install skovos/skovos
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((skovos --version) -ne '2.8.0 (Skovos)') { throw 'Unexpected CLI version' }
+  debian:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-24.04, arch: amd64 }
+          - { runner: ubuntu-24.04-arm, arch: arm64 }
+    steps:
+      - env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          base=https://github.com/haverAI/skovos-cli/releases/download/v2.8.0
+          curl -fsSLO "$base/skovos_2.8.0_${ARCH}.deb"
+          curl -fsSL "$base/SHA256SUMS" | grep " skovos_2.8.0_${ARCH}.deb$" | sha256sum -c -
+          sudo apt-get install -y "./skovos_2.8.0_${ARCH}.deb"
+          test "$(skovos --version)" = '2.8.0 (Skovos)'
