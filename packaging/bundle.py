@@ -1,6 +1,5 @@
 """Package the public npm CLI and the official Node runtime on a native runner."""
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -34,6 +33,11 @@ def main():
             ["npm.cmd" if windows else "npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
             cwd=root, check=True, shell=windows,
         )
+        helpers = Path("node_modules/skovos/vendor/ripgrep") / f"{arch}-{platform}"
+        ripgrep = helpers / ("rg.exe" if windows else "rg")
+        if not windows:
+            # System-wide installs are read-only to the user who launches the CLI.
+            (root / ripgrep).chmod(0o755)
         runtime = root / "runtime"
         runtime.mkdir()
         shutil.copy2(executable, runtime / ("node.exe" if windows else "node"))
@@ -58,10 +62,9 @@ def main():
         cmd = str(extracted / name / launcher)
         def invoke(*args):
             return subprocess.check_output([cmd, *args], text=True, stderr=subprocess.STDOUT).strip()
+        subprocess.run([str(extracted / name / ripgrep), "--version"], check=True)
         assert invoke("--version") == f"{cli_version} (Skovos)"
         assert "interactive terminal" in invoke("watch")
-        helper = extracted / name / "node_modules" / "skovos" / "vendor" / "ripgrep" / f"{arch}-{platform}" / ("rg.exe" if windows else "rg")
-        subprocess.run([str(helper), "--version"], check=True)
         print(f"Verified extracted archive for {target}")
 
 
