@@ -1,18 +1,18 @@
 {
-    "version": "2.8.0",
+    "version": "2.8.1",
     "description": "Governed AI coding and agent oversight in your terminal",
     "homepage": "https://github.com/haverAI/skovos-cli",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-windows-x64.zip",
-            "hash": "3173f51528f80233c8f3d2864634dc388dcd9f554dbcad9d6ff7a35b8d93c03e",
-            "extract_dir": "skovos-2.8.0-windows-x64"
+            "url": "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-windows-x64.zip",
+            "hash": "a94274c172519cf20e2248af958f5b4647ac0c2591967fcce22b8ced58a8e420",
+            "extract_dir": "skovos-2.8.1-windows-x64"
         },
         "arm64": {
-            "url": "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-windows-arm64.zip",
-            "hash": "48d53a3361d50836f8a3b614ea326c7eba2a4c6ff43e83d338c711e96cc83409",
-            "extract_dir": "skovos-2.8.0-windows-arm64"
+            "url": "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-windows-arm64.zip",
+            "hash": "897ba96005ab36091ede904e3ac2ecbd3e940d089e7da4205d7730e07354760b",
+            "extract_dir": "skovos-2.8.1-windows-arm64"
         }
     },
     "bin": "skovos.cmd"

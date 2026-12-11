@@ -1,6 +1,21 @@
 # Skovos CLI
 
-Skovos is a terminal client for governed AI coding. Choose an installation method below, then run `skovos --version`. Interactive sessions use an agent API key from your organization's Skovos dashboard.
+Skovos is a terminal client for governed AI coding. Choose an installation method below, then run `skovos --version`. The live Watcher reads local Claude Code and Codex sessions without a key. The coding assistant uses an agent API key from your organization's Skovos dashboard.
+
+## Live Watcher
+
+With CLI 2.8.1 installed, run `skovos watch` to follow the latest local Claude Code session or select an explicit file.
+
+```sh
+skovos watch /path/to/claude-session.jsonl
+skovos watch --no-claude --codex /path/to/rollout.jsonl
+```
+
+Press `q` to quit. Use `skovos watch --demo` to play the scripted example. The older CLI 2.8.0 runs that example by default.
+
+[Download the standalone Watcher](https://github.com/haverAI/skovos-watcher-releases/releases/tag/v0.1.0-preview.2) for Mac, Windows, or Linux.
+
+To install only the Watcher, run `brew install haverAI/skovos/skovos-watcher` or, once the Windows bucket below is added, `scoop install skovos/skovos-watcher`. Launch it with `skovos-watcher`.
 
 ## Package managers
 
@@ -21,19 +36,19 @@ scoop install skovos/skovos
 
 ```sh
 arch=$(dpkg --print-architecture)
-curl -fLO "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos_2.8.0_${arch}.deb"
-sudo apt install "./skovos_2.8.0_${arch}.deb"
+curl -fLO "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos_2.8.1_${arch}.deb"
+sudo apt install "./skovos_2.8.1_${arch}.deb"
 ```
 
 **npm with Node.js 18 or newer**
 
 ```sh
-npm install -g skovos
+npm install -g https://github.com/haverAI/skovos-watcher-releases/releases/download/v0.1.0-preview.2/skovos-2.8.1.tgz
 ```
 
 ## Browser terminal
 
-[Open Skovos in GitHub Codespaces](https://codespaces.new/haverAI/skovos-cli). Sign in to GitHub, create the codespace, open its terminal, and run `skovos --version`. The CLI runs in the hosted Linux workspace. GitHub applies the account's Codespaces quota and billing settings.
+[Open Skovos in GitHub Codespaces](https://codespaces.new/haverAI/skovos-cli). Sign in to GitHub, create the codespace, open its terminal, and run `skovos --version`. The CLI sees sessions inside the hosted Linux workspace. GitHub applies the account's Codespaces quota and billing settings.
 
 ## Direct downloads
 
@@ -41,37 +56,26 @@ The archives include the runtime. Extract the whole archive, open a terminal in 
 
 | Platform | Intel / AMD x64 | ARM64 |
 | --- | --- | --- |
-| macOS | [Intel Mac](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-macos-x64.tar.gz) | [Apple Silicon](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-macos-arm64.tar.gz) |
-| Windows | [Windows x64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-windows-x64.zip) | [Windows on Arm](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-windows-arm64.zip) |
-| Linux | [Linux x64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-linux-x64.tar.gz) | [Linux ARM64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-linux-arm64.tar.gz) |
+| macOS | [Intel Mac](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-macos-x64.tar.gz) | [Apple Silicon](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-macos-arm64.tar.gz) |
+| Windows | [Windows x64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-windows-x64.zip) | [Windows on Arm](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-windows-arm64.zip) |
+| Linux | [Linux x64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-linux-x64.tar.gz) | [Linux ARM64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-linux-arm64.tar.gz) |
 
-Compare downloaded files against [SHA256SUMS](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/SHA256SUMS). The release archives and Debian packages are unsigned.
+Compare downloaded files against [SHA256SUMS](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/SHA256SUMS). The release archives and Debian packages are unsigned.
 
 ## Docker
 
-Download the Linux container for your Docker engine's architecture. Both archives load as `skovos-cli:2.8.0`.
+Download the Linux container for your Docker engine's architecture. Both archives load as `skovos-cli:2.8.1`. Substitute `arm64` in the example for Arm. To follow local activity from a container, mount the session directory read-only and pass the transcript's container path to `watch`.
 
-- [Docker AMD64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-docker-amd64.tar.gz)
-- [Docker ARM64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-docker-arm64.tar.gz)
+- [Docker AMD64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-docker-amd64.tar.gz)
+- [Docker ARM64](https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-docker-arm64.tar.gz)
 
 ```sh
-docker load -i <downloaded-file>
-docker run --rm skovos-cli:2.8.0 --version
+docker load -i skovos-2.8.1-docker-amd64.tar.gz
+docker run --rm skovos-cli:2.8.1 --version
 ```
 
 For an interactive session, the following command mounts your current project at `/work` and passes through an agent key already set in your shell.
 
 ```sh
-docker run --rm -it -v "$PWD:/work" -e HAVER_API_KEY skovos-cli:2.8.0
-```
-
-## Live Watcher
-
-The `skovos watch` command in CLI 2.8.0 shows a synthetic demo. To follow a real local agent session, use the [Skovos Watcher release](https://github.com/haverAI/skovos-watcher-releases/releases).
-
-On an Intel Mac, install the live session Watcher with Homebrew:
-
-```sh
-brew install haverAI/skovos/skovos-watcher
-skovos-watcher
+docker run --rm -it -v "$PWD:/work" -e HAVER_API_KEY skovos-cli:2.8.1
 ```
