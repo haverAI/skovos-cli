@@ -1,0 +1,51 @@
+name: Assemble release
+on:
+  workflow_dispatch:
+    inputs:
+      portable:
+        description: Successful Portable packages run ID
+        required: true
+      containers:
+        description: Successful Container packages run ID
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PORTABLE: ${{ inputs.portable }}
+      CONTAINERS: ${{ inputs.containers }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and collect tested artifacts
+        run: |
+          set -euo pipefail
+          verify() {
+            [[ "$1" =~ ^[0-9]+$ ]]
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1" --jq '[.path,.head_branch,.conclusion]|join(" ")')" = ".github/workflows/$2.yml main success"
+          }
+          verify "$PORTABLE" packages
+          verify "$CONTAINERS" containers
+          gh run download "$PORTABLE" --dir artifacts
+          gh run download "$CONTAINERS" --dir artifacts
+          mkdir dist
+          for target in macos-x64 macos-arm64 linux-x64 linux-arm64 docker-amd64 docker-arm64; do
+            mv "artifacts/$target/skovos-2.8.0-$target.tar.gz" dist/
+          done
+          for target in windows-x64 windows-arm64; do
+            mv "artifacts/$target/skovos-2.8.0-$target.zip" dist/
+          done
+          for arch in amd64 arm64; do bash packaging/debian.sh 2.8.0 "$arch"; done
+          sudo dpkg -i dist/skovos_2.8.0_amd64.deb
+          test "$(skovos --version)" = '2.8.0 (Skovos)'
+          (cd dist && sha256sum *.tar.gz *.zip *.deb > SHA256SUMS)
+      - name: Publish all files together
+        run: |
+          set -eu
+          gh release create v2.8.0 --target "$GITHUB_SHA" --draft --title 'Skovos CLI 2.8.0' --notes-file packaging/release-notes.md
+          gh release upload v2.8.0 dist/*
+          gh release edit v2.8.0 --draft=false --latest
