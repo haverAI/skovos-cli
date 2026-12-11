@@ -64,3 +64,10 @@ docker run --rm -it -v "$PWD:/work" -e HAVER_API_KEY skovos-cli:2.8.0
 ## Live Watcher
 
 The `skovos watch` command in CLI 2.8.0 shows a synthetic demo. To follow a real local agent session, use the [Skovos Watcher release](https://github.com/haverAI/skovos-watcher-releases/releases).
+
+On an Intel Mac, install the live session Watcher with Homebrew:
+
+```sh
+brew install haverAI/skovos/skovos-watcher
+skovos-watcher
+```
