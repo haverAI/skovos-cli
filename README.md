@@ -11,7 +11,7 @@ skovos watch /path/to/claude-session.jsonl
 skovos watch --no-claude --codex /path/to/rollout.jsonl
 ```
 
-Press `q` to quit. Use `skovos watch --demo` to play the scripted example. The older CLI 2.8.0 runs that example by default.
+Press `Ctrl+C` to quit. With the agent prompt enabled, you can also enter `/quit`. Use `skovos watch --demo` to play the scripted example. The older CLI 2.8.0 runs that example by default.
 
 [Download the standalone Watcher](https://github.com/haverAI/skovos-watcher-releases/releases/tag/v0.1.0-preview.2) for Mac, Windows, or Linux.
 
