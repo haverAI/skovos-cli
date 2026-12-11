@@ -1,0 +1,12 @@
+{
+  "name": "Skovos CLI",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "overrideCommand": true,
+  "remoteUser": "node",
+  "remoteEnv": {
+    "PATH": "/opt/skovos/node_modules/.bin:${containerEnv:PATH}"
+  }
+}

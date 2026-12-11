@@ -1,0 +1,21 @@
+name: Check browser terminal environment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  devcontainer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - name: Start the dev container and run the CLI as its user
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/devcontainer-tools" --no-audit --no-fund @devcontainers/cli@0.92.0
+          cli="$RUNNER_TEMP/devcontainer-tools/node_modules/.bin/devcontainer"
+          "$cli" up --workspace-folder "$PWD"
+          "$cli" exec --workspace-folder "$PWD" /bin/sh -ec 'test "$(id -u)" -ne 0; test "$(skovos --version)" = "2.8.0 (Skovos)"; git --version'
